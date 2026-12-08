@@ -123,7 +123,7 @@ spellcheck (config in `cspell.json`, dictionary in `.cspell/`).
 
 4. `release.yml` runs: `updpkgsums` (validates the source) → `makepkg --nodeps`
    (produces the `.zst`) → `namcap` → writes `SHA256SUMS` → uploads a workflow
-   artifact kept for one day, then discarded. No GitHub Release is created, and no
+   artifact kept for one day, then discarded. The package job also creates a GitHub Release for the tag with generated release notes; GitHub attaches only the source archives, and no package file and no `SHA256SUMS` is attached to it. No
    publish job exists, so the package is not available anywhere else.
 
 ## Local checks before committing
