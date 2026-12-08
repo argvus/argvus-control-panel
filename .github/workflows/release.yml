@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     container: archlinux:base-devel
     permissions:
-      contents: read
+      contents: write
 
     steps:
       - name: Install packaging tools
@@ -135,3 +135,12 @@ jobs:
             ${{ env.sums_file }}
           if-no-files-found: error
           retention-days: 1
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
